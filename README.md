@@ -1,2 +1,47 @@
-# voice-asr-ci
-CPU 离线语音转文字 + 词库替换 的 GitHub Actions 验证流水线
+# ASR Benchmark on GitHub Actions
+
+在 GitHub 托管 runner 上跑**开源权重里转写准确率标杆**的语音识别，并接上词库替换。
+
+## 为什么选这个模型
+
+公开仓库的 `ubuntu-latest` 解析为 **4 vCPU / 16 GB RAM / 14 GB SSD**，无 GPU，
+作业上限 6 小时，分钟数免费。在这台 CPU 机器上：
+
+- **主选 `large-v3`**（Whisper large-v3，1550M 参数）经 **faster-whisper / CTranslate2**
+  以 `int8` 量化推理 —— CTranslate2 是 CPU 上优化最充分的 Whisper 推理后端，
+  同等硬件下比 PyTorch / ONNX 版本快数倍，正好是"在这台设备上跑得最好"的高精度档。
+- 备选 `large-v3-turbo`（809M，速度约 5-8 倍，准确率接近）、`distil-large-v3`、`medium`、`small`
+  可在 Actions 页面手动选。
+- 词库层是纯标准库实现，与本地 sherpa-onnx + SenseVoiceSmall 方案共用同一套 `lexicon.py`。
+
+## 缓存
+
+`actions/cache@v4` 缓存 `~/.cache/huggingface`，key 为 `fw-<模型>-v1`。
+首次运行下载约 3 GB 权重，之后命中缓存直接跳过下载（每仓库缓存配额 10 GB）。
+
+## 运行
+
+Actions → **ASR Benchmark** → Run workflow，选模型和量化精度即可。
+推送 `run_asr.py` / `lexicon.py` / `lexicon.json` / workflow 本身也会触发。
+结果写进 Job Summary，并作为 `asr-result-<model>` artifact 上传。
+
+输出字段：机型、音频时长、模型加载耗时、转写耗时、RTF、检测语言、
+原始文本、词库纠偏/命中明细、最终文本。
+
+## 词库
+
+`lexicon.json` 控制"识别到这个词 → 输出成这个东西"：
+
+```json
+{ "人工智能": "AI",
+  "元宝": { "to": "Yuanbao", "aliases": ["元保", "元包"] },
+  "呃": "" }
+```
+
+最长优先一次性替换；`aliases` 做易错写法归一；对 ≥4 字符 ASCII 专名
+另有一层保守的相似度纠偏（如 `S G Long` → `SGLang`），中文不做模糊匹配。
+
+## 本地等价方案
+
+本地 CPU 沙箱用 `sherpa-onnx` + `SenseVoiceSmall int8`（229 MB，RTF ≈ 0.034），
+适合随手调试词库；本仓库走高精度 CI 档，两者词库格式完全一致。
