@@ -1,2 +1,4 @@
 faster-whisper==1.2.1
 huggingface-hub==0.36.0
+# PyAV 19.x 移除了 av.open() 的 metadata_errors 参数，faster-whisper 1.2.1 仍会传入
+av==16.1.0
