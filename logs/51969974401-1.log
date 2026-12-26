@@ -1,0 +1,58 @@
+faster-whisper 1.2.1 | ctranslate2 4.9.5 | hf-hub 0.36.0 | av 16.1.0
+=== 批量模型: large-v3,large-v3-turbo,distil-large-v3,small ===
+=== 缓存匹配: fw-all-51969649879-1 ===
+=== HF 主站 ===
+200
+=== HF 镜像 ===
+200
+共 4 个模型
+
+########## large-v3 (int8) ##########
+已缓存: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478
+[0;93m2026-12-26 15:45:14.245685671 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+============================================================
+机型      : 4 vCPU / 15.6 GB / ubuntu26 20261214.36.1
+模型      : large-v3 (int8), 加载 4.6s
+音频      : 3.72s, 语言 zh (p=0.969), 1 段
+转写耗时  : 15.14s   RTF 4.074
+原始      : 也不容易 也是五出六进 也经历了很多
+结果      : 也不容易 也是五出六进 也经历了很多
+============================================================
+
+########## large-v3-turbo (int8) ##########
+已缓存: /home/runner/.cache/huggingface/hub/models--mobiuslabsgmbh--faster-whisper-large-v3-turbo/snapshots/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf
+[0;93m2026-12-26 15:45:32.728873927 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+============================================================
+机型      : 4 vCPU / 15.6 GB / ubuntu26 20261214.36.1
+模型      : large-v3-turbo (int8), 加载 2.7s
+音频      : 3.72s, 语言 zh (p=0.992), 1 段
+转写耗时  : 12.71s   RTF 3.422
+原始      : 也不容易也是五出六进也经历了很多
+结果      : 也不容易也是五出六进也经历了很多
+============================================================
+
+########## distil-large-v3 (int8) ##########
+已缓存: /home/runner/.cache/huggingface/hub/models--Systran--faster-distil-whisper-large-v3/snapshots/c3058b475261292e64a0412df1d2681c06260fab
+[0;93m2026-12-26 15:45:48.526202248 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+============================================================
+机型      : 4 vCPU / 15.6 GB / ubuntu26 20261214.36.1
+模型      : distil-large-v3 (int8), 加载 2.5s
+音频      : 3.72s, 语言 en (p=0.933), 5 段
+转写耗时  : 12.79s   RTF 3.442
+原始      : It's not very, it's not really, it's five-six-sixthes, and it's been many,
+结果      : It's not very, it's not really, it's five-six-sixthes, and it's been many,
+============================================================
+
+########## small (int8) ##########
+已缓存: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120
+[0;93m2026-12-26 15:46:02.925552644 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+============================================================
+机型      : 4 vCPU / 15.6 GB / ubuntu26 20261214.36.1
+模型      : small (int8), 加载 1.0s
+音频      : 3.72s, 语言 zh (p=0.925), 1 段
+转写耗时  : 3.24s   RTF 0.873
+原始      : 也不容易 也是五出六进 也经历了很多
+结果      : 也不容易 也是五出六进 也经历了很多
+============================================================
+6.3G	/home/runner/.cache/huggingface
+汇总 4 个模型
