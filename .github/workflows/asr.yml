@@ -21,17 +21,11 @@ on:
         type: choice
         options: [int8, int8_float16, float16, int16]
       audio_url:
-        description: '测试音频 URL（16k 单声道 wav 即可，代码会自动处理）'
+        description: '测试音频 URL'
         default: 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav'
-  push:
-    paths:
-      - '.github/workflows/asr.yml'
-      - 'run_asr.py'
-      - 'lexicon.py'
-      - 'lexicon.json'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   MODEL: ${{ inputs.model || 'large-v3' }}
@@ -47,11 +41,12 @@ jobs:
       - name: 检出
         uses: actions/checkout@v4
 
-      - name: 装 Python 3.12
+      - name: 装 Python 3.12（含 pip 缓存）
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: 缓存模型权重（命中后不再下载）
         id: model-cache
@@ -65,7 +60,7 @@ jobs:
       - name: 装依赖
         run: |
           python -m pip install --upgrade pip
-          pip install faster-whisper==1.2.1
+          pip install -r requirements.txt
           python -c "import faster_whisper, ctranslate2; print('faster-whisper OK, ctranslate2', ctranslate2.__version__)"
 
       - name: 取测试音频
@@ -88,13 +83,23 @@ jobs:
             echo "| 项 | 值 |"
             echo "|---|---|"
             echo "| 模型 | \`$MODEL\` ($QUANT) |"
-            echo "| Runner | \`$(echo $RUNNER_OS) $(uname -m)\`, $(nproc) vCPU |"
+            echo "| Runner | \`$RUNNER_OS $(uname -m)\`, $(nproc) vCPU |"
             echo "| 缓存 | $([ '${{ steps.model-cache.outputs.cache-hit }}' = true ] && echo 命中 || echo 未命中) |"
             echo ""
             echo '```json'
             cat result.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 回写结果到仓库
+        if: success()
+        run: |
+          mkdir -p results
+          cp result.json "results/${MODEL}-${QUANT}.json"
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add results/
+          git diff --staged --quiet || (git commit -m "asr result: ${MODEL}/${QUANT} (run ${GITHUB_RUN_ID})" && git push)
 
       - name: 上传结果
         uses: actions/upload-artifact@v4
