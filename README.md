@@ -48,9 +48,34 @@ key 为 `fw-<模型>-v1`；保存前会删掉 `*.incomplete`，避免半截文�
 `av.open(..., metadata_errors=...)`，会让 1.2.1 直接崩在解码音频那一步）。
 模型下载主站失败时自动回退 `hf-mirror.com`。
 
+## 批量模式（摊薄固定开销）
+
+勾选 `batch`，`models` 填逗号分隔的列表（默认 4 个：
+`large-v3,large-v3-turbo,distil-large-v3,small`）。
+
+**单个 job 内串行跑完所有模型**：检出、装 Python/依赖、恢复缓存、回写、上传
+只付一次，每个模型只付自己的加载 + 转写。缓存也只 restore/save 一次（整目录
+`~/.cache/huggingface`）。作业摘要会输出对比表格，`batch-summary.json` 汇总所有结果。
+
+缓存策略按模式分流：
+
+| 模式 | key | restore-keys |
+|---|---|---|
+| 单模型 | `fw-<model>-v1`（固定） | `fw-<model>-` |
+| 批量 | `fw-all-<run_id>-<attempt>`（每次新） | `fw-all-` |
+
+**只有确实发生下载时才触发 save**（`steps.batch.outputs.need_save`），
+全部命中就跳过打包上传，避免把 5.9 GB 反复重传；失败兜底仍然保留——
+下载过就一定保存，哪怕后面的转写挂了。清理步骤也只在有新缓存时执行，
+按同前缀删除旧条目，避免撑爆 10 GB 配额。
+
+实测（4 模型批量，热缓存）：143 秒跑完 4 个；单独跑 4 次约 260 秒，
+固定开销确实摊薄了。注意批量整目录缓存约 5.9 GB，与单模型的 2.7 GB
+共存时接近 10 GB 配额；同前缀的旧缓存会被自动清理。
+
 ## 运行
 
-Actions → **ASR Benchmark** → Run workflow，选模型和量化精度即可。
+Actions → **ASR Benchmark** → Run workflow，选 `batch`、模型和量化精度即可。
 结果写进 Job Summary，并作为 `asr-result-<model>` artifact 上传。
 
 输出字段：机型、音频时长、模型加载耗时、转写耗时、RTF、检测语言、
