@@ -40,8 +40,9 @@ env:
   QUANT: ${{ inputs.quant || 'int8' }}
   AUDIO_URL: ${{ inputs.audio_url || 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav' }}
   LOG: asr.log
-  # 整目录统一缓存：每次运行生成新 key 避免 save 冲突，restore 用前缀拉最近一份
-  CACHE_KEY: fw-all-${{ github.run_id }}-${{ github.run_attempt }}
+  # 单模型用固定 per-model key（只恢复自己那份）；批量用整目录 + 每次新 key 避免冲突
+  CACHE_KEY: ${{ inputs.batch && format('fw-all-{0}-{1}', github.run_id, github.run_attempt) || format('fw-{0}-v1', inputs.model) }}
+  CACHE_PREFIX: ${{ inputs.batch && 'fw-all-' || format('fw-{0}-', inputs.model) }}
 
 jobs:
   asr:
@@ -65,8 +66,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: ${{ env.CACHE_KEY }}
-          restore-keys: |
-            fw-all-
+          restore-keys: ${{ env.CACHE_PREFIX }}
 
       - name: 装依赖（一次）
         run: |
@@ -92,6 +92,7 @@ jobs:
 
       # 单 job 内串行跑完所有模型：检出、装依赖、恢复缓存、回写、上传只付一次
       - name: 批量转写 + 词库替换
+        id: batch
         run: |
           set -o pipefail
           mkdir -p results
@@ -125,6 +126,8 @@ jobs:
             if ! HF_HUB_DISABLE_XET=1 python /tmp/fetch.py "$m" 2>&1 | tee -a "$LOG"; then
               echo "!! $m 权重获取失败" | tee -a "$LOG"; FAILED="$FAILED $m"; continue
             fi
+            # 只要发生过真实下载就标记；全部命中时无需再打包上传一遍
+            if grep -q "下载端点" "$LOG"; then echo "need_save=true" >> "$GITHUB_OUTPUT"; fi
             if ! python run_asr.py --model "$m" --quant "$QUANT" --threads 4 \
                  --audio test.wav --lexicon lexicon.json \
                  --out "results/${m}-${QUANT}.json" 2>&1 | tee -a "$LOG"; then
@@ -139,19 +142,20 @@ jobs:
       # 关键：always() 显式保存，哪怕批量里有模型失败、甚至整体失败，
       # 已下好的所有权重仍进缓存；下次 restore 前缀命中即可复用
       - name: 保存模型缓存（失败也保存已下好的）
-        if: always()
+        if: always() && steps.batch.outputs.need_save == 'true'
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/huggingface
           key: ${{ env.CACHE_KEY }}
 
       - name: 清理同前缀旧缓存（只留本次，避免撑爆 10GB 配额）
-        if: always()
+        if: always() && steps.batch.outputs.need_save == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --paginate "/repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" \
-            --jq '.actions_caches[] | select(.key | startswith("fw-")) | "\(.id)\t\(.key)"' \
+            --arg p "$CACHE_PREFIX" \
+            --jq '.actions_caches[] | select(.key | startswith($p)) | "\(.id)\t\(.key)"' \
             > /tmp/caches.tsv || true
           while IFS=$'\t' read -r id key; do
             [ -z "$id" ] && continue
