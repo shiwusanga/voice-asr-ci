@@ -1,0 +1,26 @@
+faster-whisper 1.2.1 | ctranslate2 4.9.5 | hf-hub 0.36.0
+=== HF 主站 ===
+200
+=== HF 镜像 ===
+200
+=== 缓存命中 ===
+
+=== 尝试 HF_ENDPOINT=https://huggingface.co ===
+下载完成: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120
+Traceback (most recent call last):
+  File "/home/runner/work/voice-asr-ci/voice-asr-ci/run_asr.py", line 105, in <module>
+    main()
+  File "/home/runner/work/voice-asr-ci/voice-asr-ci/run_asr.py", line 55, in main
+    segments, info = model.transcribe(
+                     ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.pyx", line 482, in av.container.core.open
+  File "av/container/core.pyx", line 298, in av.container.core.Container.__cinit__
+  File "av/container/core.pyx", line 318, in av.container.core.Container.err_check
+  File "av/error.pyx", line 424, in av.error.err_check
+av.error.InvalidDataError: [Errno 1094995529] Invalid data found when processing input: 'test.wav'
