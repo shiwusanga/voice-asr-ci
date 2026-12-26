@@ -4,8 +4,12 @@ name: ASR Benchmark
 on:
   workflow_dispatch:
     inputs:
+      batch:
+        description: '批量模式：一次运行跑多个模型，摊薄检出/装依赖/回写等固定开销'
+        type: boolean
+        default: false
       model:
-        description: 'faster-whisper 模型（默认 large-v3，开源权重转写准确率标杆）'
+        description: '单模型（batch=false 时生效）'
         required: true
         default: large-v3
         type: choice
@@ -15,6 +19,9 @@ on:
           - distil-large-v3
           - medium
           - small
+      models:
+        description: '批量模型列表，逗号分隔（batch=true 时生效）'
+        default: 'large-v3,large-v3-turbo,distil-large-v3,small'
       quant:
         description: 'CTranslate2 量化精度'
         default: int8
@@ -26,16 +33,19 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 env:
-  MODEL: ${{ inputs.model || 'large-v3' }}
+  MODELS: ${{ inputs.batch && inputs.models || inputs.model }}
   QUANT: ${{ inputs.quant || 'int8' }}
   AUDIO_URL: ${{ inputs.audio_url || 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav' }}
   LOG: asr.log
+  # 整目录统一缓存：每次运行生成新 key 避免 save 冲突，restore 用前缀拉最近一份
+  CACHE_KEY: fw-all-${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
   asr:
-    name: '${{ inputs.model || ''large-v3'' }} / ${{ inputs.quant || ''int8'' }}'
+    name: '${{ inputs.batch && ''batch'' || inputs.model }} / ${{ inputs.quant || ''int8'' }}'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -49,20 +59,20 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: 恢复模型缓存
+      - name: 恢复模型缓存（整目录，一次）
         id: model-cache
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/huggingface
-          key: fw-${{ env.MODEL }}-v1
+          key: ${{ env.CACHE_KEY }}
           restore-keys: |
-            fw-${{ env.MODEL }}-
+            fw-all-
 
-      - name: 装依赖
+      - name: 装依赖（一次）
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          python -c "import faster_whisper, ctranslate2, huggingface_hub; print('faster-whisper', faster_whisper.__version__, '| ctranslate2', ctranslate2.__version__, '| hf-hub', huggingface_hub.__version__)" 2>&1 | tee -a "$LOG"
+          python -c "import faster_whisper, ctranslate2, huggingface_hub, av; print('faster-whisper', faster_whisper.__version__, '| ctranslate2', ctranslate2.__version__, '| hf-hub', huggingface_hub.__version__, '| av', av.__version__)" 2>&1 | tee -a "$LOG"
 
       - name: 取测试音频
         run: |
@@ -72,86 +82,126 @@ jobs:
       - name: 连通性诊断
         run: |
           {
+            echo "=== 批量模型: $MODELS ==="
+            echo "=== 缓存匹配: ${{ steps.model-cache.outputs.cache-matched-key || '无' }} ==="
             echo "=== HF 主站 ==="
             curl -sSL -m 20 -o /dev/null -w "%{http_code}\n" https://huggingface.co/api/models/Systran/faster-whisper-large-v3/revision/main || true
             echo "=== HF 镜像 ==="
             curl -sSL -m 20 -o /dev/null -w "%{http_code}\n" https://hf-mirror.com/api/models/Systran/faster-whisper-large-v3/revision/main || true
-            echo "=== 缓存命中 ==="
-            echo "${{ steps.model-cache.outputs.cache-hit }}"
           } 2>&1 | tee -a "$LOG"
 
-      - name: 预下载权重（主站失败自动回退镜像）
-        if: steps.model-cache.outputs.cache-hit != 'true'
+      # 单 job 内串行跑完所有模型：检出、装依赖、恢复缓存、回写、上传只付一次
+      - name: 批量转写 + 词库替换
         run: |
-          cat > /tmp/dl.py <<'PY'
+          set -o pipefail
+          mkdir -p results
+          cat > /tmp/fetch.py <<'PY'
           import os, sys
           from faster_whisper.utils import download_model
-          model = os.environ["MODEL"]
+          m = sys.argv[1]
+          try:
+              print("已缓存:", download_model(m, local_files_only=True), flush=True)
+              sys.exit(0)
+          except Exception:
+              pass
           for ep in ["https://huggingface.co", "https://hf-mirror.com"]:
               os.environ["HF_ENDPOINT"] = ep
-              print(f"=== 尝试 HF_ENDPOINT={ep} ===", flush=True)
+              print(f"  下载端点 {ep}", flush=True)
               try:
-                  p = download_model(model)
-                  print("下载完成:", p, flush=True)
+                  print("  下载完成:", download_model(m), flush=True)
                   sys.exit(0)
               except Exception as e:
-                  print("失败:", type(e).__name__, str(e)[:800], flush=True)
+                  print("  失败:", type(e).__name__, str(e)[:400], flush=True)
           sys.exit(1)
           PY
-          HF_HUB_DISABLE_XET=1 python /tmp/dl.py 2>&1 | tee -a "$LOG"
-
-      - name: 清理半截下载（避免脏缓存）
-        if: always()
-        run: |
+          FAILED=""
+          IFS=',' read -ra ARR <<< "$MODELS"
+          echo "共 ${#ARR[@]} 个模型" | tee -a "$LOG"
+          for m in "${ARR[@]}"; do
+            m="$(echo "$m" | xargs)"
+            [ -z "$m" ] && continue
+            echo "" | tee -a "$LOG"
+            echo "########## $m ($QUANT) ##########" | tee -a "$LOG"
+            if ! HF_HUB_DISABLE_XET=1 python /tmp/fetch.py "$m" 2>&1 | tee -a "$LOG"; then
+              echo "!! $m 权重获取失败" | tee -a "$LOG"; FAILED="$FAILED $m"; continue
+            fi
+            if ! python run_asr.py --model "$m" --quant "$QUANT" --threads 4 \
+                 --audio test.wav --lexicon lexicon.json \
+                 --out "results/${m}-${QUANT}.json" 2>&1 | tee -a "$LOG"; then
+              echo "!! $m 转写失败" | tee -a "$LOG"; FAILED="$FAILED $m"
+            fi
+          done
+          # 清掉半截下载，避免污染后续缓存
           find ~/.cache/huggingface -name "*.incomplete" -delete 2>/dev/null || true
-          du -sh ~/.cache/huggingface 2>/dev/null || true
-          find ~/.cache/huggingface -type f 2>/dev/null | head -20
+          du -sh ~/.cache/huggingface 2>/dev/null | tee -a "$LOG" || true
+          if [ -n "$FAILED" ]; then echo "失败模型:$FAILED" | tee -a "$LOG"; exit 1; fi
 
-      # 关键：用显式的 save + always()，即使预下载或后续转写失败，
-      # 也把「已经下好的部分」存进缓存，下次不用从零开始
+      # 关键：always() 显式保存，哪怕批量里有模型失败、甚至整体失败，
+      # 已下好的所有权重仍进缓存；下次 restore 前缀命中即可复用
       - name: 保存模型缓存（失败也保存已下好的）
-        if: always() && steps.model-cache.outputs.cache-hit != 'true'
+        if: always()
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/huggingface
-          key: fw-${{ env.MODEL }}-v1
+          key: ${{ env.CACHE_KEY }}
 
-      - name: 转写 + 词库替换
+      - name: 清理同前缀旧缓存（只留本次，避免撑爆 10GB 配额）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
-          python run_asr.py \
-            --model "$MODEL" --quant "$QUANT" --threads 4 \
-            --audio test.wav --lexicon lexicon.json --out result.json 2>&1 | tee -a "$LOG"
+          gh api --paginate "/repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" \
+            --jq '.actions_caches[] | select(.key | startswith("fw-")) | "\(.id)\t\(.key)"' \
+            > /tmp/caches.tsv || true
+          while IFS=$'\t' read -r id key; do
+            [ -z "$id" ] && continue
+            [ "$key" = "$CACHE_KEY" ] && continue
+            echo "删除旧缓存 $key ($id)"
+            gh api -X DELETE "/repos/$GITHUB_REPOSITORY/actions/caches/$id" || true
+          done < /tmp/caches.tsv
 
-      - name: 写入作业摘要
+      - name: 汇总与作业摘要
         if: always()
         run: |
-          {
-            echo "## ASR 运行结果"
-            echo ""
-            echo "| 项 | 值 |"
-            echo "|---|---|"
-            echo "| 模型 | \`$MODEL\` ($QUANT) |"
-            echo "| Runner | \`$RUNNER_OS $(uname -m)\`, $(nproc) vCPU |"
-            echo "| 缓存恢复 | $([ '${{ steps.model-cache.outputs.cache-hit }}' = true ] && echo 命中 || echo 未命中) |"
-            echo "| 缓存保存 | 已触发（含失败兜底） |"
-            echo ""
-            echo '```'
-            cat "$LOG" 2>/dev/null || echo '(无日志)'
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' 2>&1 | tee -a "$LOG"
+          import json, glob, os
+          rows = []
+          for p in sorted(glob.glob('results/*.json')):
+              r = json.load(open(p, encoding='utf-8'))
+              rows.append(r)
+          json.dump(rows, open('batch-summary.json','w',encoding='utf-8'), ensure_ascii=False, indent=2)
+          print(f"汇总 {len(rows)} 个模型")
+          if not os.path.exists(os.environ.get('GITHUB_STEP_SUMMARY','/dev/null')): pass
+          out = ["## ASR 批量运行结果", "",
+                 "| 模型 | 加载 s | 转写 s | RTF | 语言 | 文本 |", "|---|---|---|---|---|---|"]
+          for r in rows:
+              out.append(f"| `{r['model']}` | {r['model_load_s']} | {r['transcribe_s']} | "
+                         f"{r['rtf']} | {r['detected_language']} | {r['text'][:40]} |")
+          out += ["", "| 项 | 值 |", "|---|---|",
+                  f"| Runner | {rows[0]['machine']['cpu_count'] if rows else '?'} vCPU / "
+                  f"{rows[0]['machine']['mem_total'] if rows else '?'} |",
+                  f"| 缓存恢复 | 前缀命中即复用 |",
+                  "| 缓存保存 | 已触发（含失败兜底） |", "", "```", ""]
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary,'a',encoding='utf-8') as f: f.write("\n".join(out)+"\n")
+          PY
+          if [ -f "$GITHUB_STEP_SUMMARY" ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -60 "$LOG" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: 回写结果与日志到仓库
         if: always()
         run: |
           mkdir -p logs results
           cp "$LOG" "logs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" 2>/dev/null || true
-          [ -f result.json ] && cp result.json "results/${MODEL}-${QUANT}.json" || true
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add logs/ results/
+          git add logs/ results/ batch-summary.json 2>/dev/null || true
           if git diff --staged --quiet; then echo "无新文件"; else
-            git commit -m "asr logs/results: ${MODEL}/${QUANT} (run ${GITHUB_RUN_ID})"
+            git commit -m "asr results: ${GITHUB_RUN_ID} (${MODELS})"
             git pull --rebase origin main || true
             git push
           fi
@@ -160,8 +210,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: asr-${{ env.MODEL }}-run-${{ github.run_id }}-${{ github.run_attempt }}
+          name: asr-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            result.json
+            results/
+            batch-summary.json
             asr.log
           if-no-files-found: ignore
