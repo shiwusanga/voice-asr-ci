@@ -1,0 +1,104 @@
+name: ASR Benchmark
+
+# 公开仓库 → ubuntu-latest 解析到 4 vCPU / 16 GB / 14 GB SSD，且分钟数免费
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'faster-whisper 模型（默认 large-v3，开源权重转写准确率标杆）'
+        required: true
+        default: large-v3
+        type: choice
+        options:
+          - large-v3
+          - large-v3-turbo
+          - distil-large-v3
+          - medium
+          - small
+      quant:
+        description: 'CTranslate2 量化精度'
+        default: int8
+        type: choice
+        options: [int8, int8_float16, float16, int16]
+      audio_url:
+        description: '测试音频 URL（16k 单声道 wav 即可，代码会自动处理）'
+        default: 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav'
+  push:
+    paths:
+      - '.github/workflows/asr.yml'
+      - 'run_asr.py'
+      - 'lexicon.py'
+      - 'lexicon.json'
+
+permissions:
+  contents: read
+
+env:
+  MODEL: ${{ inputs.model || 'large-v3' }}
+  QUANT: ${{ inputs.quant || 'int8' }}
+  AUDIO_URL: ${{ inputs.audio_url || 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav' }}
+
+jobs:
+  asr:
+    name: '${{ inputs.model || ''large-v3'' }} / ${{ inputs.quant || ''int8'' }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 装 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 缓存模型权重（命中后不再下载）
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fw-${{ env.MODEL }}-v1
+          restore-keys: |
+            fw-${{ env.MODEL }}-
+
+      - name: 装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install faster-whisper==1.2.1
+          python -c "import faster_whisper, ctranslate2; print('faster-whisper OK, ctranslate2', ctranslate2.__version__)"
+
+      - name: 取测试音频
+        run: |
+          curl -sSL --retry 3 -o test.wav "$AUDIO_URL"
+          ls -lh test.wav
+          file test.wav
+
+      - name: 转写 + 词库替换
+        run: |
+          python run_asr.py \
+            --model "$MODEL" --quant "$QUANT" --threads 4 \
+            --audio test.wav --lexicon lexicon.json --out result.json
+
+      - name: 写入作业摘要
+        run: |
+          {
+            echo "## ASR 运行结果"
+            echo ""
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| 模型 | \`$MODEL\` ($QUANT) |"
+            echo "| Runner | \`$(echo $RUNNER_OS) $(uname -m)\`, $(nproc) vCPU |"
+            echo "| 缓存 | $([ '${{ steps.model-cache.outputs.cache-hit }}' = true ] && echo 命中 || echo 未命中) |"
+            echo ""
+            echo '```json'
+            cat result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: asr-result-${{ env.MODEL }}
+          path: result.json
+          if-no-files-found: error
