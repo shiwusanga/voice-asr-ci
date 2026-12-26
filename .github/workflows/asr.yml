@@ -118,6 +118,7 @@ jobs:
 
       - name: 转写 + 词库替换
         run: |
+          set -o pipefail
           python run_asr.py \
             --model "$MODEL" --quant "$QUANT" --threads 4 \
             --audio test.wav --lexicon lexicon.json --out result.json 2>&1 | tee -a "$LOG"
