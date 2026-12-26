@@ -31,6 +31,7 @@ env:
   MODEL: ${{ inputs.model || 'large-v3' }}
   QUANT: ${{ inputs.quant || 'int8' }}
   AUDIO_URL: ${{ inputs.audio_url || 'https://raw.githubusercontent.com/lovemefan/paraformer-python/main/test/a_cn_16k.wav' }}
+  LOG: asr.log
 
 jobs:
   asr:
@@ -48,9 +49,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: 缓存模型权重（命中后不再下载）
+      - name: 恢复模型缓存
         id: model-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/huggingface
           key: fw-${{ env.MODEL }}-v1
@@ -61,21 +62,68 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          python -c "import faster_whisper, ctranslate2; print('faster-whisper OK, ctranslate2', ctranslate2.__version__)"
+          python -c "import faster_whisper, ctranslate2, huggingface_hub; print('faster-whisper', faster_whisper.__version__, '| ctranslate2', ctranslate2.__version__, '| hf-hub', huggingface_hub.__version__)" 2>&1 | tee -a "$LOG"
 
       - name: 取测试音频
         run: |
           curl -sSL --retry 3 -o test.wav "$AUDIO_URL"
-          ls -lh test.wav
-          file test.wav
+          ls -lh test.wav && file test.wav
+
+      - name: 连通性诊断
+        run: |
+          {
+            echo "=== HF 主站 ==="
+            curl -sSL -m 20 -o /dev/null -w "%{http_code}\n" https://huggingface.co/api/models/Systran/faster-whisper-large-v3/revision/main || true
+            echo "=== HF 镜像 ==="
+            curl -sSL -m 20 -o /dev/null -w "%{http_code}\n" https://hf-mirror.com/api/models/Systran/faster-whisper-large-v3/revision/main || true
+            echo "=== 缓存命中 ==="
+            echo "${{ steps.model-cache.outputs.cache-hit }}"
+          } 2>&1 | tee -a "$LOG"
+
+      - name: 预下载权重（主站失败自动回退镜像）
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          cat > /tmp/dl.py <<'PY'
+          import os, sys
+          from faster_whisper.utils import download_model
+          model = os.environ["MODEL"]
+          for ep in ["https://huggingface.co", "https://hf-mirror.com"]:
+              os.environ["HF_ENDPOINT"] = ep
+              print(f"=== 尝试 HF_ENDPOINT={ep} ===", flush=True)
+              try:
+                  p = download_model(model)
+                  print("下载完成:", p, flush=True)
+                  sys.exit(0)
+              except Exception as e:
+                  print("失败:", type(e).__name__, str(e)[:800], flush=True)
+          sys.exit(1)
+          PY
+          HF_HUB_DISABLE_XET=1 python /tmp/dl.py 2>&1 | tee -a "$LOG"
+
+      - name: 清理半截下载（避免脏缓存）
+        if: always()
+        run: |
+          find ~/.cache/huggingface -name "*.incomplete" -delete 2>/dev/null || true
+          du -sh ~/.cache/huggingface 2>/dev/null || true
+          find ~/.cache/huggingface -type f 2>/dev/null | head -20
+
+      # 关键：用显式的 save + always()，即使预下载或后续转写失败，
+      # 也把「已经下好的部分」存进缓存，下次不用从零开始
+      - name: 保存模型缓存（失败也保存已下好的）
+        if: always() && steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fw-${{ env.MODEL }}-v1
 
       - name: 转写 + 词库替换
         run: |
           python run_asr.py \
             --model "$MODEL" --quant "$QUANT" --threads 4 \
-            --audio test.wav --lexicon lexicon.json --out result.json
+            --audio test.wav --lexicon lexicon.json --out result.json 2>&1 | tee -a "$LOG"
 
       - name: 写入作业摘要
+        if: always()
         run: |
           {
             echo "## ASR 运行结果"
@@ -84,26 +132,35 @@ jobs:
             echo "|---|---|"
             echo "| 模型 | \`$MODEL\` ($QUANT) |"
             echo "| Runner | \`$RUNNER_OS $(uname -m)\`, $(nproc) vCPU |"
-            echo "| 缓存 | $([ '${{ steps.model-cache.outputs.cache-hit }}' = true ] && echo 命中 || echo 未命中) |"
+            echo "| 缓存恢复 | $([ '${{ steps.model-cache.outputs.cache-hit }}' = true ] && echo 命中 || echo 未命中) |"
+            echo "| 缓存保存 | 已触发（含失败兜底） |"
             echo ""
-            echo '```json'
-            cat result.json
+            echo '```'
+            cat "$LOG" 2>/dev/null || echo '(无日志)'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 回写结果到仓库
-        if: success()
+      - name: 回写结果与日志到仓库
+        if: always()
         run: |
-          mkdir -p results
-          cp result.json "results/${MODEL}-${QUANT}.json"
+          mkdir -p logs results
+          cp "$LOG" "logs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" 2>/dev/null || true
+          [ -f result.json ] && cp result.json "results/${MODEL}-${QUANT}.json" || true
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add results/
-          git diff --staged --quiet || (git commit -m "asr result: ${MODEL}/${QUANT} (run ${GITHUB_RUN_ID})" && git push)
+          git add logs/ results/
+          if git diff --staged --quiet; then echo "无新文件"; else
+            git commit -m "asr logs/results: ${MODEL}/${QUANT} (run ${GITHUB_RUN_ID})"
+            git pull --rebase origin main || true
+            git push
+          fi
 
       - name: 上传结果
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: asr-result-${{ env.MODEL }}
-          path: result.json
-          if-no-files-found: error
+          name: asr-${{ env.MODEL }}-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result.json
+            asr.log
+          if-no-files-found: ignore
