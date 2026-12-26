@@ -1,0 +1,58 @@
+faster-whisper 1.2.1 | ctranslate2 4.9.5 | hf-hub 0.36.0 | av 16.1.0
+=== 批量模型: large-v3,large-v3-turbo,distil-large-v3,small ===
+=== 缓存匹配: 无 ===
+=== HF 主站 ===
+200
+=== HF 镜像 ===
+200
+共 4 个模型
+
+########## large-v3 (int8) ##########
+  下载端点 https://huggingface.co
+  下载完成: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478
+============================================================
+机型      : 4 vCPU / 15.3 GB / ubuntu26 20261214.36.1
+模型      : large-v3 (int8), 加载 4.7s
+音频      : 3.72s, 语言 zh (p=0.969), 1 段
+转写耗时  : 11.32s   RTF 3.047
+原始      : 也不容易 也是五出六进 也经历了很多
+结果      : 也不容易 也是五出六进 也经历了很多
+============================================================
+
+########## large-v3-turbo (int8) ##########
+  下载端点 https://huggingface.co
+  下载完成: /home/runner/.cache/huggingface/hub/models--mobiuslabsgmbh--faster-whisper-large-v3-turbo/snapshots/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf
+============================================================
+机型      : 4 vCPU / 15.3 GB / ubuntu26 20261214.36.1
+模型      : large-v3-turbo (int8), 加载 2.6s
+音频      : 3.72s, 语言 zh (p=0.988), 1 段
+转写耗时  : 8.99s   RTF 2.419
+原始      : 也不容易也是五出六进也经历了很多
+结果      : 也不容易也是五出六进也经历了很多
+============================================================
+
+########## distil-large-v3 (int8) ##########
+  下载端点 https://huggingface.co
+  下载完成: /home/runner/.cache/huggingface/hub/models--Systran--faster-distil-whisper-large-v3/snapshots/c3058b475261292e64a0412df1d2681c06260fab
+============================================================
+机型      : 4 vCPU / 15.3 GB / ubuntu26 20261214.36.1
+模型      : distil-large-v3 (int8), 加载 2.5s
+音频      : 3.72s, 语言 en (p=0.933), 4 段
+转写耗时  : 9.32s   RTF 2.507
+原始      : It's not very, it's not really, it's five-six-sixthes, it's been a lot.
+结果      : It's not very, it's not really, it's five-six-sixthes, it's been a lot.
+============================================================
+
+########## small (int8) ##########
+  下载端点 https://huggingface.co
+  下载完成: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120
+============================================================
+机型      : 4 vCPU / 15.3 GB / ubuntu26 20261214.36.1
+模型      : small (int8), 加载 1.0s
+音频      : 3.72s, 语言 zh (p=0.933), 1 段
+转写耗时  : 2.76s   RTF 0.743
+原始      : 也不容易 也是五出六进 也经历了很多
+结果      : 也不容易 也是五出六进 也经历了很多
+============================================================
+6.3G	/home/runner/.cache/huggingface
+汇总 4 个模型
