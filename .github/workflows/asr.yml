@@ -95,7 +95,8 @@ jobs:
         id: batch
         run: |
           set -o pipefail
-          mkdir -p results
+          # 本次产物放独立目录，避免 glob 到仓库里历史回写的结果
+          rm -rf out && mkdir -p out
           cat > /tmp/fetch.py <<'PY'
           import os, sys
           from faster_whisper.utils import download_model
@@ -130,7 +131,7 @@ jobs:
             if grep -q "下载端点" "$LOG"; then echo "need_save=true" >> "$GITHUB_OUTPUT"; fi
             if ! python run_asr.py --model "$m" --quant "$QUANT" --threads 4 \
                  --audio test.wav --lexicon lexicon.json \
-                 --out "results/${m}-${QUANT}.json" 2>&1 | tee -a "$LOG"; then
+                 --out "out/${m}-${QUANT}.json" 2>&1 | tee -a "$LOG"; then
               echo "!! $m 转写失败" | tee -a "$LOG"; FAILED="$FAILED $m"
             fi
           done
@@ -170,7 +171,7 @@ jobs:
           python - <<'PY' 2>&1 | tee -a "$LOG"
           import json, glob, os
           rows = []
-          for p in sorted(glob.glob('results/*.json')):
+          for p in sorted(glob.glob('out/*.json')):
               r = json.load(open(p, encoding='utf-8'))
               rows.append(r)
           json.dump(rows, open('batch-summary.json','w',encoding='utf-8'), ensure_ascii=False, indent=2)
@@ -201,13 +202,26 @@ jobs:
         run: |
           mkdir -p logs results
           cp "$LOG" "logs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" 2>/dev/null || true
+          # 文件名带 run id：并发的两个 job 不会写同一路径，rebase 无冲突
+          for f in out/*.json; do
+            [ -e "$f" ] || continue
+            cp "$f" "results/$(basename "$f" .json)-${GITHUB_RUN_ID}.json"
+          done
+          [ -f batch-summary.json ] && cp batch-summary.json "results/batch-summary-${GITHUB_RUN_ID}.json"
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add logs/ results/ batch-summary.json 2>/dev/null || true
+          git add logs/ results/
           if git diff --staged --quiet; then echo "无新文件"; else
             git commit -m "asr results: ${GITHUB_RUN_ID} (${MODELS})"
-            git pull --rebase origin main || true
-            git push
+            # 并发 push 时重试：每次重新 rebase 到最新 main 再推
+            PUSHED=0
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main || { git rebase --abort 2>/dev/null || true; }
+              if git push; then echo "push 成功 (第 $i 次)"; PUSHED=1; break; fi
+              echo "push 第 $i 次失败，重试"
+              sleep $((i * 3))
+            done
+            [ "$PUSHED" = 1 ] || { echo "::error::并发 push 重试耗尽"; exit 1; }
           fi
 
       - name: 上传结果
@@ -216,7 +230,7 @@ jobs:
         with:
           name: asr-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            results/
+            out/
             batch-summary.json
             asr.log
           if-no-files-found: ignore
