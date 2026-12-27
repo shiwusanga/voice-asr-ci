@@ -15,6 +15,9 @@ on:
       shards:
         description: '分片并发数'
         default: '8'
+      limit:
+        description: '只跑前 N 个文件（0=全部，用于抽样对比）'
+        default: '0'
       quant:
         default: int8
         type: choice
@@ -48,6 +51,8 @@ jobs:
           python3 - <<'PY'
           import glob, json, os, subprocess
           files = sorted(os.path.basename(p) for p in glob.glob('pulled/**/*.m4a', recursive=True))
+          lim = int('${{ inputs.limit }}' or '0')
+          if lim > 0: files = files[:lim]
           n = max(1, int('${{ inputs.shards }}' or '8'))
           buckets = [[] for _ in range(n)]
           for i,f in enumerate(files): buckets[i % n].append(f)
