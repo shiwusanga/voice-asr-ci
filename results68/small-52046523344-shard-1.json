@@ -1,0 +1,62 @@
+{
+ "shard": "1",
+ "engine": "faster-whisper (CTranslate2)",
+ "model": "small",
+ "quant": "int8",
+ "model_load_s": 4.51,
+ "machine": {
+  "python": "3.12.16",
+  "cpu_count": 4
+ },
+ "total": 9,
+ "ok": 0,
+ "audio_s": 0,
+ "transcribe_s": 0,
+ "items": [
+  {
+   "file": "02_BV17o7X6dE38_p5.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/02_BV17o7X6dE38_p5.m4a')"
+  },
+  {
+   "file": "10_BV17o7X6dE38_p64.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/10_BV17o7X6dE38_p64.m4a')"
+  },
+  {
+   "file": "18_BV1Nc7X6NEFx_p26.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/18_BV1Nc7X6NEFx_p26.m4a')"
+  },
+  {
+   "file": "26_BV1Nc7X6NEFx_p55.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/26_BV1Nc7X6NEFx_p55.m4a')"
+  },
+  {
+   "file": "34_BV1te7X6rECM_p64.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/34_BV1te7X6rECM_p64.m4a')"
+  },
+  {
+   "file": "42_BV1te7X6rECM_p92.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/42_BV1te7X6rECM_p92.m4a')"
+  },
+  {
+   "file": "50_BV1yc7X6PEXK_p36.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/50_BV1yc7X6PEXK_p36.m4a')"
+  },
+  {
+   "file": "58_BV1yc7X6PEXK_p67.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/58_BV1yc7X6PEXK_p67.m4a')"
+  },
+  {
+   "file": "66_BV1yc7X6PEXK_p94.m4a",
+   "ok": false,
+   "err": "FileNotFoundError(2, 'No such file or directory', 'pulled/audio68/66_BV1yc7X6PEXK_p94.m4a')"
+  }
+ ]
+}
