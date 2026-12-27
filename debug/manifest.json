@@ -1,7 +1,7 @@
 {
  "total": 68,
- "ok": 0,
- "failed": 68,
+ "ok": 68,
+ "failed": 0,
  "items": [
   {
    "bvid": "BV1YDV66qENX",
@@ -11,9 +11,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨2扶摇剑宗篇【3】",
    "chapter": "2 扶摇剑宗篇",
    "file": "01_BV1YDV66qENX_p22.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2450192,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/05/64/38806816405/38806816405-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -23,9 +26,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "02_BV17o7X6dE38_p5.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2571518,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/82/49/38831064982/38831064982-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -35,9 +41,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "03_BV17o7X6dE38_p16.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 1901571,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/42/53/38831065342/38831065342-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -47,9 +56,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "04_BV17o7X6dE38_p18.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2438566,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/45/54/38831065445/38831065445-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -59,9 +71,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "05_BV17o7X6dE38_p25.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2911332,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/47/57/38831065747/38831065747-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -71,9 +86,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "06_BV17o7X6dE38_p27.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2769215,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/10/58/38831065810/38831065810-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -83,9 +101,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "07_BV17o7X6dE38_p35.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2243404,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/03/61/38831066103/38831066103-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -95,9 +116,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "08_BV17o7X6dE38_p53.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2448766,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/36/66/38831066636/38831066636-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -107,9 +131,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "09_BV17o7X6dE38_p62.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2904751,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/62/68/38831066862/38831066862-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -119,9 +146,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "10_BV17o7X6dE38_p64.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2418689,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/80/68/38831066880/38831066880-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -131,9 +161,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "11_BV17o7X6dE38_p89.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2204016,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/45/93/38831129345/38831129345-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -143,9 +176,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "12_BV17o7X6dE38_p91.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2654775,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/57/93/38831129357/38831129357-1-30216.m4s"
   },
   {
    "bvid": "BV17o7X6dE38",
@@ -155,9 +191,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】",
    "chapter": "3 九霄云起篇",
    "file": "13_BV17o7X6dE38_p94.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2524793,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/82/93/38831129382/38831129382-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -167,9 +206,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "14_BV1Nc7X6NEFx_p1.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2520539,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/05/86/38832898605/38832898605-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -179,9 +221,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "15_BV1Nc7X6NEFx_p5.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2485700,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/08/04/38832900408/38832900408-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -191,9 +236,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "16_BV1Nc7X6NEFx_p13.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2187518,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/63/09/38832900963/38832900963-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -203,9 +251,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "17_BV1Nc7X6NEFx_p16.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2269192,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/01/11/38832901101/38832901101-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -215,9 +266,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "18_BV1Nc7X6NEFx_p26.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2220541,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/25/19/38832901925/38832901925-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -227,9 +281,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "19_BV1Nc7X6NEFx_p33.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2347785,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/87/20/38832902087/38832902087-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -239,9 +296,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "20_BV1Nc7X6NEFx_p35.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2367309,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/94/35/38832963594/38832963594-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -251,9 +311,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "21_BV1Nc7X6NEFx_p43.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2693322,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/14/38/38832963814/38832963814-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -263,9 +326,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "22_BV1Nc7X6NEFx_p46.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2722873,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/01/40/38832964001/38832964001-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -275,9 +341,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "23_BV1Nc7X6NEFx_p47.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2780788,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/13/40/38832964013/38832964013-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -287,9 +356,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "24_BV1Nc7X6NEFx_p52.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2585908,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/68/42/38832964268/38832964268-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -299,9 +371,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "25_BV1Nc7X6NEFx_p53.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2784059,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/52/42/38832964252/38832964252-1-30216.m4s"
   },
   {
    "bvid": "BV1Nc7X6NEFx",
@@ -311,9 +386,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】",
    "chapter": "3 九霄云起篇",
    "file": "26_BV1Nc7X6NEFx_p55.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2705255,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/79/44/38832964479/38832964479-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -323,9 +401,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "27_BV1te7X6rECM_p3.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2484182,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/47/15/38832701547/38832701547-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -335,9 +416,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "28_BV1te7X6rECM_p6.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2427778,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/57/17/38832701757/38832701757-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -347,9 +431,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "29_BV1te7X6rECM_p33.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2454250,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/44/27/38832702744/38832702744-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -359,9 +446,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "30_BV1te7X6rECM_p40.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2464038,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/48/29/38832702948/38832702948-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -371,9 +461,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "31_BV1te7X6rECM_p41.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2248183,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/54/30/38832703054/38832703054-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -383,9 +476,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "32_BV1te7X6rECM_p45.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2501798,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/91/31/38832703191/38832703191-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -395,9 +491,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "33_BV1te7X6rECM_p51.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2480679,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/46/33/38832703346/38832703346-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -407,9 +506,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "34_BV1te7X6rECM_p64.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2547613,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/72/38/38832703872/38832703872-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -419,9 +521,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "35_BV1te7X6rECM_p68.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2543127,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/43/40/38832704043/38832704043-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -431,9 +536,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "36_BV1te7X6rECM_p81.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2649437,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/79/44/38832704479/38832704479-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -443,9 +551,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "37_BV1te7X6rECM_p82.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2649183,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/48/45/38832704548/38832704548-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -455,9 +566,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "38_BV1te7X6rECM_p84.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 1976273,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/79/45/38832704579/38832704579-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -467,9 +581,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "39_BV1te7X6rECM_p85.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2459005,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/33/46/38832704633/38832704633-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -479,9 +596,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "40_BV1te7X6rECM_p86.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2467862,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/53/46/38832704653/38832704653-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -491,9 +611,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "41_BV1te7X6rECM_p89.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2656584,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/22/48/38832704822/38832704822-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -503,9 +626,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "42_BV1te7X6rECM_p92.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2579491,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/32/49/38832704932/38832704932-1-30216.m4s"
   },
   {
    "bvid": "BV1te7X6rECM",
@@ -515,9 +641,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】",
    "chapter": "3 九霄云起篇",
    "file": "43_BV1te7X6rECM_p97.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2072152,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/05/51/38832705105/38832705105-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -527,9 +656,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "44_BV1yc7X6PEXK_p19.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2828236,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/54/80/38832898054/38832898054-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -539,9 +671,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "45_BV1yc7X6PEXK_p21.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2874805,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/84/81/38832898184/38832898184-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -551,9 +686,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "46_BV1yc7X6PEXK_p22.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2654686,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/22/84/38832898422/38832898422-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -563,9 +701,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "47_BV1yc7X6PEXK_p27.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2461219,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/49/86/38832898649/38832898649-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -575,9 +716,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "48_BV1yc7X6PEXK_p31.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2589931,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/88/85/38832898588/38832898588-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -587,9 +731,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "49_BV1yc7X6PEXK_p33.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2684139,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/32/88/38832898832/38832898832-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -599,9 +746,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "50_BV1yc7X6PEXK_p36.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2329318,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/71/89/38832898971/38832898971-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -611,9 +761,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "51_BV1yc7X6PEXK_p39.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2348227,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/95/90/38832899095/38832899095-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -623,9 +776,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "52_BV1yc7X6PEXK_p40.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2703199,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/47/91/38832899147/38832899147-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -635,9 +791,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "53_BV1yc7X6PEXK_p45.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2109655,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/18/93/38832899318/38832899318-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -647,9 +806,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "54_BV1yc7X6PEXK_p57.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2847056,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/82/98/38832899882/38832899882-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -659,9 +821,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "55_BV1yc7X6PEXK_p59.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2509967,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/25/00/38832900025/38832900025-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -671,9 +836,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "56_BV1yc7X6PEXK_p60.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 1964047,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/02/98/38832899802/38832899802-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -683,9 +851,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "57_BV1yc7X6PEXK_p64.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2103013,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/74/01/38832900174/38832900174-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -695,9 +866,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "58_BV1yc7X6PEXK_p67.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2481715,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/18/02/38832900218/38832900218-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -707,9 +881,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "59_BV1yc7X6PEXK_p70.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2224078,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/15/01/38832900115/38832900115-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -719,9 +896,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "60_BV1yc7X6PEXK_p75.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2449133,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/76/04/38832900476/38832900476-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -731,9 +911,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "61_BV1yc7X6PEXK_p77.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2066020,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/59/06/38832900659/38832900659-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -743,9 +926,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "62_BV1yc7X6PEXK_p82.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2008973,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/20/07/38832900720/38832900720-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -755,9 +941,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "63_BV1yc7X6PEXK_p84.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2387621,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/43/11/38832901143/38832901143-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -767,9 +956,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "64_BV1yc7X6PEXK_p89.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2294771,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/75/12/38832901275/38832901275-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -779,9 +971,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "65_BV1yc7X6PEXK_p91.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2468459,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/27/15/38832901527/38832901527-1-30216.m4s"
   },
   {
    "bvid": "BV1yc7X6PEXK",
@@ -791,9 +986,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】",
    "chapter": "3 九霄云起篇",
    "file": "66_BV1yc7X6PEXK_p94.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2625092,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/32/16/38832901632/38832901632-1-30216.m4s"
   },
   {
    "bvid": "BV1PaNV64EN4",
@@ -803,9 +1001,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨7无相黄泉篇【1】",
    "chapter": "7 无相黄泉篇",
    "file": "67_BV1PaNV64EN4_p89.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 2291165,
+   "hit_index": 1,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/63/58/39892615863/39892615863-1-30216.m4s"
   },
   {
    "bvid": "BV1PaNV64EN4",
@@ -815,9 +1016,12 @@
    "title": "【AI合成音频】猫八两之风云传说丨7无相黄泉篇【1】",
    "chapter": "7 无相黄泉篇",
    "file": "68_BV1PaNV64EN4_p92.m4a",
-   "ok": false,
+   "ok": true,
    "candidates": 14,
-   "err": "RuntimeError('音频过小 0')"
+   "bytes": 1964457,
+   "hit_index": 2,
+   "session": "nocookie",
+   "used_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/22/60/39892616022/39892616022-1-30216.m4s"
   }
  ]
 }
