@@ -28,7 +28,9 @@ def load_lexicon(path: str | None):
         if isinstance(val, str):
             mapping[key] = val
         elif isinstance(val, dict):
-            mapping[key] = val.get("to", key)
+            to = val.get("to", key)
+            if to != key:          # 纯别名归一时不必记为空命中
+                mapping[key] = to
             for a in val.get("aliases", []):
                 aliases[str(a)] = key
         else:
