@@ -1,0 +1,52 @@
+name: Inspect Artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: '要检查的 run id'
+        required: true
+        default: '52045367187'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载指定运行的 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: audio68
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: pulled
+      - name: 列出并回写内容
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          find pulled -type f -printf '%p %s bytes\n'
+          cat pulled/manifest.json 2>/dev/null | head -c 4000 || true
+          python3 - <<'PY'
+          import base64, glob, json, os, urllib.request, urllib.error
+          T=os.environ['GH_TOKEN']; R=os.environ['GITHUB_REPOSITORY']
+          H={'Authorization':f'Bearer {T}','Accept':'application/vnd.github+json',
+             'Content-Type':'application/json','User-Agent':'yuanbao-asr-ci'}
+          for p in sorted(glob.glob('pulled/**/*',recursive=True)):
+              if not os.path.isfile(p): continue
+              name='debug/'+os.path.basename(p)
+              body={'message':f'inspect {name}','branch':'main',
+                    'content':base64.b64encode(open(p,'rb').read()).decode()}
+              q=urllib.request.Request(f'https://api.github.com/repos/{R}/contents/{name}',
+                                      method='GET',headers=H)
+              try:
+                  with urllib.request.urlopen(q,timeout=30) as f: body['sha']=json.load(f)['sha']
+              except Exception: pass
+              q=urllib.request.Request(f'https://api.github.com/repos/{R}/contents/{name}',
+                                      method='PUT',headers=H,data=json.dumps(body).encode())
+              try:
+                  with urllib.request.urlopen(q,timeout=60) as f: print('回写',name,f.status)
+              except urllib.error.HTTPError as e: print('失败',name,e.code,e.read()[:200])
+          PY
