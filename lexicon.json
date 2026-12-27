@@ -1,13 +1,78 @@
 {
   "呃": "",
-  "元宝": { "to": "Yuanbao", "aliases": ["元保", "元包", "圆宝", "元宝儿"] },
-  "混元": { "to": "Hunyuan", "aliases": ["浑元", "混圆", "混元大模型"] },
-  "SGLang": { "to": "SGLang", "aliases": ["S G Lang", "sglang", "SGLANG", "S G lang"] },
-  "Voxt": { "to": "Voxt", "aliases": ["Vox T", "Vox-T", "VoxT", "vox t"] },
-  "Qwen": { "to": "Qwen", "aliases": ["qwen", "千问", "通义千问"] },
-  "语音识别": { "to": "ASR", "aliases": ["语音辩识", "语音识別", "语音识别技术"] },
-  "大模型": { "to": "LLM", "aliases": ["大型模型", "大语言模型"] },
+  "元宝": {
+    "to": "Yuanbao",
+    "aliases": [
+      "元保",
+      "元包",
+      "圆宝",
+      "元宝儿"
+    ]
+  },
+  "混元": {
+    "to": "Hunyuan",
+    "aliases": [
+      "浑元",
+      "混圆",
+      "混元大模型"
+    ]
+  },
+  "SGLang": {
+    "to": "SGLang",
+    "aliases": [
+      "S G Lang",
+      "sglang",
+      "SGLANG",
+      "S G lang"
+    ]
+  },
+  "Voxt": {
+    "to": "Voxt",
+    "aliases": [
+      "Vox T",
+      "Vox-T",
+      "VoxT",
+      "vox t"
+    ]
+  },
+  "Qwen": {
+    "to": "Qwen",
+    "aliases": [
+      "qwen",
+      "千问",
+      "通义千问"
+    ]
+  },
+  "语音识别": {
+    "to": "ASR",
+    "aliases": [
+      "语音辩识",
+      "语音识別",
+      "语音识别技术"
+    ]
+  },
+  "大模型": {
+    "to": "LLM",
+    "aliases": [
+      "大型模型",
+      "大语言模型"
+    ]
+  },
   "人工智能": "AI",
-  "无锡": { "to": "江苏·无锡", "aliases": ["无夕", "无西"] },
-  "火山引擎": "Volcengine"
+  "无锡": {
+    "to": "江苏·无锡",
+    "aliases": [
+      "无夕",
+      "无西"
+    ]
+  },
+  "火山引擎": "Volcengine",
+  "九霄云起片": {
+    "to": "九霄云起篇",
+    "aliases": []
+  },
+  "猫八辆": {
+    "to": "猫八两",
+    "aliases": []
+  }
 }
