@@ -115,3 +115,16 @@ Actions → **ASR Benchmark** → Run workflow，选 `batch`、模型和量化�
 
 本地 CPU 沙箱用 `sherpa-onnx` + `SenseVoiceSmall int8`（229 MB，RTF ≈ 0.034），
 适合随手调试词库；本仓库走高精度 CI 档，两者词库格式完全一致。
+
+## 68 集音频下载 + 批量 ASR
+
+`download_68_audio.yml` 内嵌 68 集清单，从 B 站取音频流，产出 artifact `audio68`；
+登录态走 Secret `COOKIE`（明文不进公开仓库）。`asr_audio68.yml` 用
+`actions/download-artifact` 跨运行取回该 artifact，按 `shards` 切成并发 job，
+每个 job 复用本项目的 faster-whisper 引擎与 `lexicon.py`，结果回写 `results68/`。
+
+实测：`small`/int8、8 分片，68/68 成功，音频 339.5 分钟，平均 RTF 0.204，
+墙钟约 15 分钟。`probe_cdn.yml` 用于排查 CDN 403/567 类问题。
+
+两个历史坑：下载脚本 `fetch()` 的 `with` 会提前关闭响应导致 0 字节；
+artifact 解压后文件直接在 `pulled/` 下而非 `pulled/audio68/`。均已修正。
