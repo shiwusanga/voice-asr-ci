@@ -1,0 +1,22 @@
+faster-whisper 1.2.1 | ctranslate2 4.9.5 | hf-hub 0.36.0 | av 16.1.0
+=== 批量模型: large-v3 ===
+=== 缓存匹配: fw-large-v3-v1 ===
+=== HF 主站 ===
+200
+=== HF 镜像 ===
+502
+共 1 个模型
+
+########## large-v3 (int8) ##########
+已缓存: /home/runner/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478
+[0;93m2026-12-27 02:05:33.747737595 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+============================================================
+机型      : 4 vCPU / 15.6 GB / ubuntu26 20261214.36.1
+模型      : large-v3 (int8), 加载 3.3s
+音频      : 3.72s, 语言 zh (p=0.969), 1 段
+转写耗时  : 8.53s   RTF 2.297
+原始      : 也不容易 也是五出六进 也经历了很多
+结果      : 也不容易 也是五出六进 也经历了很多
+============================================================
+2.9G	/home/runner/.cache/huggingface
+汇总 1 个模型
