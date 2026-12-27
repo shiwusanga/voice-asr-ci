@@ -1,0 +1,274 @@
+{
+ "nav_code": 0,
+ "isLogin": true,
+ "playurl_code": 0,
+ "message": "OK",
+ "mixin": "ea1db124af3c7062474693fa704f4ff8",
+ "audio_count": 3,
+ "url_count": 12,
+ "audio_meta": [
+  {
+   "id": 30216,
+   "bandwidth": 65586,
+   "codecs": "mp4a.40.2",
+   "mimeType": "audio/mp4"
+  },
+  {
+   "id": 30280,
+   "bandwidth": 88491,
+   "codecs": "mp4a.40.2",
+   "mimeType": "audio/mp4"
+  },
+  {
+   "id": 30232,
+   "bandwidth": 88491,
+   "codecs": "mp4a.40.2",
+   "mimeType": "audio/mp4"
+  }
+ ],
+ "probes": [
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "as_script",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "no_range",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "range_1k",
+   "status": 206,
+   "headers": {
+    "Server": "openresty",
+    "Content-Range": "bytes 0-1023/2450192",
+    "Content-Length": "1024",
+    "Content-Type": "video/mp4"
+   },
+   "first_bytes": 1024,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "site_referer",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "bare_ua",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "with_cookie",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "476"
+   },
+   "first_bytes": 476,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "as_script",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "476"
+   },
+   "first_bytes": 476,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "no_range",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "476"
+   },
+   "first_bytes": 476,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "range_1k",
+   "status": 206,
+   "headers": {
+    "Server": "openresty",
+    "Content-Range": "bytes 0-1023/2450192",
+    "Content-Length": "1024",
+    "Content-Type": "video/mp4"
+   },
+   "first_bytes": 1024,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "site_referer",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "bare_ua",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "476"
+   },
+   "first_bytes": 476,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-hz-mirrorakam.akamaized.net",
+   "variant": "with_cookie",
+   "status": 403,
+   "headers": {
+    "Server": "AkamaiGHost",
+    "Content-Type": "text/html",
+    "Content-Length": "478"
+   },
+   "first_bytes": 478,
+   "head_hex": "3c48544d4c3e3c484541443e0a3c5449"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "as_script",
+   "status": 206,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "2450192",
+    "X-Cache": "HIT TCP_MEM_HIT dirn:-2:-2 mlen:877328",
+    "Content-Range": "bytes 0-2450191/2450192",
+    "Via": "cache23.cn7998[4,0]"
+   },
+   "first_bytes": 4096,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "no_range",
+   "status": 200,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "2450192",
+    "X-Cache": "HIT TCP_MEM_HIT dirn:-2:-2 mlen:353040",
+    "Via": "cache15.cn7998[3,0]"
+   },
+   "first_bytes": 4096,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "range_1k",
+   "status": 206,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "1024",
+    "X-Cache": "HIT TCP_MEM_HIT dirn:-2:-2 mlen:0",
+    "Content-Range": "bytes 0-1023/2450192",
+    "Via": "cache39.cn7998[7,0]"
+   },
+   "first_bytes": 1024,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "site_referer",
+   "status": 200,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "2450192",
+    "X-Cache": "HIT TCP_MEM_HIT dirn:-2:-2 mlen:0",
+    "Via": "cache25.cn7998[2,0]"
+   },
+   "first_bytes": 4096,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "bare_ua",
+   "status": 403,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "238",
+    "Via": "cache40.cn7998[,0]"
+   },
+   "first_bytes": 238,
+   "head_hex": "3c21444f43545950452048544d4c2050"
+  },
+  {
+   "host": "upos-sz-mirrorali.bilivideo.com",
+   "variant": "with_cookie",
+   "status": 200,
+   "headers": {
+    "Server": "Tengine",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "2450192",
+    "X-Cache": "HIT TCP_MEM_HIT dirn:-2:-2 mlen:0",
+    "Via": "cache23.cn7998[4,0]"
+   },
+   "first_bytes": 4096,
+   "head_hex": "000000206674797069736f3500000200"
+  },
+  {
+   "variant": "curl_range",
+   "curl_head": "HTTP/1.1 206 Partial Content\nServer: openresty\nX-Upsig-Version: 20220801\nAccept-Ranges: bytes\nBili-Trace-Id: 17cc5a3eab6b307b\nETag: \"1102f266451a505909c396689dbd061b\"\nLast-Modified: Tue, 02 Jun 2026 14:35:30 GMT\nX-Bili-Trace-Id: 6bd35dff48b3c9df17cc5a3eab6b307b\nX-Hcsgw-Backend: cos\nX-Hcsgw-Backend-Set: cos\nX-Upos-Md5: 1102f266451a505909c396689dbd061b\nX-Server: cn-hk-eq-newproxy-01\nX-Service-Module: bvc-h1-server\nContent-Range: bytes 0-1023/2450192\nContent-Length: 1024\nCache-Control: max-age=31535993\nDate: Sun, 27 Dec 2026 02:42:16 GMT\nAlt-Svc: h3=\":443\"; ma=93600,h3-29=\":443\"; ma=93600\nConnect",
+   "curl_err": "",
+   "bytes": 1024
+  },
+  {
+   "variant": "curl_plain",
+   "curl_head": "HTTP/1.1 403 Forbidden\nServer: AkamaiGHost\nMime-Version: 1.0\nContent-Type: text/html\nContent-Length: 478\nExpires: Sun, 27 Dec 2026 02:42:16 GMT\nDate: Sun, 27 Dec 2026 02:42:16 GMT\nAlt-Svc: h3=\":443\"; ma=93600,h3-29=\":443\"; ma=93600\nConnection: keep-alive\nAkamai-Mon-Iucid-Del: 1055565\nAccess-Control-Max-Age: 21600\nAccess-Control-Allow-Credentials: true\nAccess-Control-Expose-Headers: Content-Length,Content-Range,Server,range,hdntl,hdnts,Akamai-Mon-Iucid-Ing,Akamai-Mon-Iucid-Del,Akamai-Request-BC,Etag\nAccess-Control-Allow-Headers: origin,range,hdntl,hdnts,CMCD-Request,CMCD-Object,CMCD-Status,CMCD",
+   "curl_err": "",
+   "bytes": 478
+  }
+ ]
+}
