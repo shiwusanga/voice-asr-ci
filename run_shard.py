@@ -17,7 +17,8 @@ from lexicon import apply_lexicon, load_lexicon
 
 def main():
     files = [x.strip() for x in os.environ.get("SHARD_FILES", "").split(",") if x.strip()]
-    pulled = Path(os.environ.get("PULLED", "pulled/audio68"))
+    # upload-artifact 上传的是目录内容，download-artifact 到 pulled/ 后文件直接在 pulled/ 下
+    pulled = Path(os.environ.get("PULLED", "pulled"))
     model_name = os.environ.get("MODEL", "small")
     quant = os.environ.get("QUANT", "int8")
     out = Path(os.environ.get("OUT", "out/shard.json"))
