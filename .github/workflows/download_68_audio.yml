@@ -1,0 +1,271 @@
+# ============================================================================
+# 单文件、自包含：内嵌 68 集清单 + 全部下载代码
+# Cookie 走 Secret COOKIE（由 API 加密写入，避免明文进公开仓库）
+# 产物：artifact "audio68"
+# ============================================================================
+name: Download 68 Audios
+
+on:
+  workflow_dispatch:
+    inputs:
+      cookie:
+        description: 'B站 Cookie（可选；留空则用 Secret COOKIE）'
+        required: false
+        default: ''
+  push:
+    paths:
+      - '.github/workflows/download_68_audio.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: download-68-audio
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BILI_COOKIE: ${{ inputs.cookie || secrets.COOKIE }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Download all 68 audio streams
+        shell: bash
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          import hashlib, json, os, subprocess, sys, time, urllib.parse
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+          import requests
+
+          COOKIE_INLINE = ""   # 安全起见留空；用 Secret COOKIE
+          ENV_COOKIE = os.getenv("BILI_COOKIE","").strip()
+          COOKIE = (ENV_COOKIE or COOKIE_INLINE).strip()
+          SRC = ("env.BILI_COOKIE ← inputs.cookie / secrets.COOKIE" if ENV_COOKIE
+                 else ("COOKIE_INLINE" if COOKIE_INLINE else "NONE"))
+          print("Cookie 来源: %s | 长度 %d | 含SESSDATA=%s"%(
+              SRC, len(COOKIE), "SESSDATA=" in COOKIE), flush=True)
+          if not COOKIE:
+              print("警告：未拿到扫码登录 Cookie，将走匿名下载", flush=True)
+
+          ITEMS = json.loads(r"""[
+            {"bvid":"BV1YDV66qENX","page":22,"cid":38806816405,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨2扶摇剑宗篇【3】","chapter":"2 扶摇剑宗篇"},
+            {"bvid":"BV17o7X6dE38","page":5,"cid":38831064982,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":16,"cid":38831065342,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":18,"cid":38831065445,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":25,"cid":38831065747,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":27,"cid":38831065810,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":35,"cid":38831066103,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":53,"cid":38831066636,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":62,"cid":38831066862,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":64,"cid":38831066880,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":89,"cid":38831129345,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":91,"cid":38831129357,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV17o7X6dE38","page":94,"cid":38831129382,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【1】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":1,"cid":38832898605,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":5,"cid":38832900408,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":13,"cid":38832900963,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":16,"cid":38832901101,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":26,"cid":38832901925,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":33,"cid":38832902087,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":35,"cid":38832963594,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":43,"cid":38832963814,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":46,"cid":38832964001,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":47,"cid":38832964013,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":52,"cid":38832964268,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":53,"cid":38832964252,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1Nc7X6NEFx","page":55,"cid":38832964479,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【4】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":3,"cid":38832701547,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":6,"cid":38832701757,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":33,"cid":38832702744,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":40,"cid":38832702948,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":41,"cid":38832703054,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":45,"cid":38832703191,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":51,"cid":38832703346,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":64,"cid":38832703872,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":68,"cid":38832704043,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":81,"cid":38832704479,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":82,"cid":38832704548,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":84,"cid":38832704579,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":85,"cid":38832704633,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":86,"cid":38832704653,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":89,"cid":38832704822,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":92,"cid":38832704932,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1te7X6rECM","page":97,"cid":38832705105,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【2】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":19,"cid":38832898054,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":21,"cid":38832898184,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":22,"cid":38832898422,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":27,"cid":38832898649,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":31,"cid":38832898588,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":33,"cid":38832898832,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":36,"cid":38832898971,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":39,"cid":38832899095,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":40,"cid":38832899147,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":45,"cid":38832899318,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":57,"cid":38832899882,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":59,"cid":38832900025,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":60,"cid":38832899802,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":64,"cid":38832900174,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":67,"cid":38832900218,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":70,"cid":38832900115,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":75,"cid":38832900476,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":77,"cid":38832900659,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":82,"cid":38832900720,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":84,"cid":38832901143,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":89,"cid":38832901275,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":91,"cid":38832901527,"kind":"串台","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1yc7X6PEXK","page":94,"cid":38832901632,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨3九霄云起篇【3】","chapter":"3 九霄云起篇"},
+            {"bvid":"BV1PaNV64EN4","page":89,"cid":39892615863,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨7无相黄泉篇【1】","chapter":"7 无相黄泉篇"},
+            {"bvid":"BV1PaNV64EN4","page":92,"cid":39892616022,"kind":"无AI字幕轨道","title":"【AI合成音频】猫八两之风云传说丨7无相黄泉篇【1】","chapter":"7 无相黄泉篇"}
+            ]""")
+          OUT = Path("audio68"); OUT.mkdir(exist_ok=True)
+
+          API = "https://api.bilibili.com"
+          TAB = [46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,
+                 14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,
+                 21,56,59,6,63,57,62,11,36,20,34,44,52]
+          MIRRORS = ["upos-sz-mirrorali.bilivideo.com","upos-sz-mirrorhw.bilivideo.com",
+                     "upos-sz-mirrorcos.bilivideo.com","upos-sz-mirrorcoso1.bilivideo.com",
+                     "upos-sz-mirrorcosov.bilivideo.com","upos-sz-mirrorhwo1.bilivideo.com",
+                     "upos-sz-mirrorali.bilivideo.cn","upos-sz-mirrorcos.bilivideo.cn"]
+          UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+          HEAD = {"User-Agent":UA,"Referer":"https://www.bilibili.com/","Accept":"*/*"}
+          if COOKIE: HEAD["Cookie"] = COOKIE
+          s = requests.Session(); s.headers.update(HEAD)
+          dl = requests.Session()
+          if COOKIE: dl_cookie = requests.Session(); dl_cookie.headers.update(HEAD)
+          else: dl_cookie = None
+
+          nav = s.get(API+"/x/web-interface/nav",timeout=20).json()
+          w = (nav.get("data") or {}).get("wbi_img") or {}
+          fn = lambda u: u.rsplit("/",1)[-1].split(".")[0]
+          raw = fn(w.get("img_url","")) + fn(w.get("sub_url",""))
+          mixin = "".join(raw[i] for i in TAB)[:32] if len(raw)==64 else ""
+          print("登录态 code=%s isLogin=%s | Cookie=%s | 共 %d 集"%(
+              nav.get("code"), (nav.get("data") or {}).get("isLogin"),
+              "有" if COOKIE else "无", len(ITEMS)), flush=True)
+          def signed(p):
+              q = {k:"".join(c for c in str(v) if c not in "!'()*") for k,v in p.items()}
+              q["wts"] = int(time.time())
+              st = urllib.parse.urlencode(sorted(q.items()))
+              q["w_rid"] = hashlib.md5((st+mixin).encode()).hexdigest()
+              return q
+          def alt_hosts(u):
+              p = urllib.parse.urlsplit(u); out = []
+              for h in MIRRORS:
+                  if h != p.netloc:
+                      out.append(urllib.parse.urlunsplit((p.scheme,h,p.path,p.query,p.fragment)))
+              return out
+          def audio_candidates(bvid,cid):
+              out = []
+              def push(u,pure):
+                  if u and (u,pure) not in out: out.append((u,pure))
+              for path,wbi in [("/x/player/wbi/playurl",True),("/x/player/playurl",False)]:
+                  try:
+                      p = {"bvid":bvid,"cid":cid,"qn":16,"fnval":16,"fnver":0,"fourk":1}
+                      d = s.get(API+path,params=signed(p) if wbi else p,timeout=25).json()
+                      if d.get("code") != 0: continue
+                      data = d.get("data") or {}
+                      for a in ((data.get("dash") or {}).get("audio") or []):
+                          push(a.get("baseUrl") or a.get("base_url"), True)
+                          for b in (a.get("backupUrl") or a.get("backup_url") or []): push(b, True)
+                      for x in (data.get("durl") or []): push(x.get("url"), False)
+                  except Exception as e: print("  playurl err",repr(e)[:80],flush=True)
+                  time.sleep(0.25)
+              if not out:
+                  try:
+                      p = {"bvid":bvid,"cid":cid,"qn":16,"fnval":0,"fnver":0,"fourk":1}
+                      d = s.get(API+"/x/player/playurl",params=p,timeout=25).json()
+                      for x in ((d.get("data") or {}).get("durl") or []): push(x.get("url"), False)
+                  except Exception: pass
+              if out:
+                  for u in alt_hosts(out[0][0]): push(u, out[0][1])
+              return out[:14]
+          def fetch(url,bvid,sess):
+              h = {"User-Agent":UA,"Referer":"https://www.bilibili.com/video/%s/"%bvid,
+                   "Origin":"https://www.bilibili.com","Accept":"*/*",
+                   "Accept-Language":"zh-CN,zh;q=0.9","Range":"bytes=0-"}
+              with sess.get(url,headers=h,stream=True,timeout=(10,90)) as r:
+                  r.raise_for_status()
+                  return r
+          def extract_audio(src,dst):
+              subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(src),
+                              "-vn","-c:a","aac","-b:a","128k",str(dst)],
+                             check=True,timeout=300)
+          def one(idx,x):
+              bvid,cid,page = x["bvid"],x["cid"],x["page"]
+              name = "%02d_%s_p%s.m4a"%(idx,bvid,page)
+              dst = OUT/name
+              rec = {**x,"file":name,"ok":False}
+              try:
+                  urls = audio_candidates(bvid,cid)
+                  rec["candidates"] = len(urls)
+                  if not urls: raise RuntimeError("取不到音频流")
+                  last = None
+                  for k,(u,pure) in enumerate(urls,1):
+                      for sess,tag in ([(dl,"nocookie")] + ([(dl_cookie,"cookie")] if dl_cookie else [])):
+                          tmp = OUT/(".tmp_%s"%name)
+                          try:
+                              r = fetch(u,bvid,sess); n = 0
+                              with open(tmp,"wb") as f:
+                                  for chunk in r.iter_content(1<<16):
+                                      if chunk: f.write(chunk); n += len(chunk)
+                              if n < 10000: raise RuntimeError("音频过小 %d"%n)
+                              if pure:
+                                  tmp.replace(dst)
+                              else:
+                                  extract_audio(tmp,dst); tmp.unlink(missing_ok=True)
+                              rec.update({"ok":True,"bytes":n,"hit_index":k,"session":tag,
+                                          "used_url":u.split("?")[0]})
+                              print("[%02d/%d] %s p%-3s OK 候选%d %s %dKB %s"%(
+                                  idx,len(ITEMS),bvid,page,k,tag,n//1024,name),flush=True)
+                              return rec
+                          except Exception as e:
+                              last = e; tmp.unlink(missing_ok=True)
+                              print("  [%02d] 候选%d/%d %s 失败 %s"%(
+                                  idx,k,len(urls),tag,repr(e)[:110]),flush=True)
+                  raise last or RuntimeError("无可用音频流")
+              except Exception as e:
+                  rec["err"] = repr(e)[:250]
+                  print("[%02d/%d] %s p%-3s FAIL %s"%(idx,len(ITEMS),bvid,page,rec["err"]),flush=True)
+              return rec
+
+          results = [None]*len(ITEMS)
+          with ThreadPoolExecutor(max_workers=4) as ex:
+              futs = {ex.submit(one,i,x):i for i,x in enumerate(ITEMS,1)}
+              for f in as_completed(futs):
+                  results[futs[f]-1] = f.result()
+          ok = sum(1 for r in results if r["ok"])
+          (OUT/"manifest.json").write_text(json.dumps(
+              {"total":len(ITEMS),"ok":ok,"failed":len(ITEMS)-ok,"items":results},
+              ensure_ascii=False,indent=1),encoding="utf-8")
+          failed = [r for r in results if not r["ok"]]
+          (OUT/"失败清单.json").write_text(json.dumps(failed,ensure_ascii=False,indent=1),encoding="utf-8")
+          summary = os.getenv("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary,"a",encoding="utf-8") as f:
+                  f.write("## 68 集音频下载\n\n成功 **%d / %d**，总字节 %d\n\n"%(ok,len(ITEMS),
+                          sum(r.get("bytes",0) for r in results if r["ok"])))
+                  if failed:
+                      f.write("| bvid | page | 错误 |\n|---|---|---|\n")
+                      for r in failed:
+                          f.write("| %s | %s | %s |\n"%(r["bvid"],r["page"],(r.get("err") or "")[:120]))
+                      f.write("\n")
+          print("DONE 成功 %d/%d；失败清单见 audio68/失败清单.json"%(ok,len(ITEMS)),flush=True)
+          if ok == 0: sys.exit("全批 0 成功，退出码 1 以显形（避免绿色假成功）")
+          PYEOF
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio68
+          path: audio68/
+          if-no-files-found: warn
+          retention-days: 30
