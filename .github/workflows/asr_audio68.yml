@@ -1,0 +1,178 @@
+name: ASR 68 Audios
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: '下载 workflow 的 run id（artifact audio68 所在）'
+        required: true
+        default: '52045993735'
+      model:
+        description: '模型（68 集量大，默认 small 保证 6 小时内跑完）'
+        default: small
+        type: choice
+        options: [small, medium, large-v3-turbo, distil-large-v3, large-v3]
+      shards:
+        description: '分片并发数'
+        default: '8'
+      quant:
+        default: int8
+        type: choice
+        options: [int8, int8_float16, float16, int16]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RUN_ID: ${{ inputs.run_id }}
+  MODEL: ${{ inputs.model }}
+  QUANT: ${{ inputs.quant }}
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.shard.outputs.matrix }}
+      nfiles: ${{ steps.shard.outputs.nfiles }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio68
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: pulled
+      - name: 生成分片矩阵
+        id: shard
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, subprocess
+          files = sorted(os.path.basename(p) for p in glob.glob('pulled/**/*.m4a', recursive=True))
+          n = max(1, int('${{ inputs.shards }}' or '8'))
+          buckets = [[] for _ in range(n)]
+          for i,f in enumerate(files): buckets[i % n].append(f)
+          matrix = [{'shard': str(i), 'files': ','.join(b), 'count': len(b)} for i,b in enumerate(buckets) if b]
+          out = json.dumps(matrix, separators=(',',':'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f'matrix={out}\n'); f.write(f'nfiles={len(files)}\n')
+          print('文件数', len(files), '分片', len(matrix))
+          for m in matrix: print(' ', m['shard'], m['count'], m['files'][:100])
+          # 顺带记录时长
+          try:
+              dur = {}
+              for fn in files:
+                  r = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration',
+                                      '-of','default=nw=1:nk=1','pulled/'+fn],
+                                     capture_output=True,text=True,timeout=20)
+                  dur[fn] = float(r.stdout.strip() or 0)
+              print('音频总时长(s):', round(sum(dur.values()),1))
+              import base64, urllib.request
+              T=os.environ['GH_TOKEN']; R=os.environ['GITHUB_REPOSITORY']
+              H={'Authorization':f'Bearer {T}','Accept':'application/vnd.github+json',
+                 'Content-Type':'application/json','User-Agent':'yuanbao-asr-ci'}
+              body={'message':'durations68','branch':'main',
+                    'content':base64.b64encode(json.dumps(dur,ensure_ascii=False).encode()).decode()}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(
+                      f'https://api.github.com/repos/{R}/contents/debug/durations68.json',headers=H),timeout=30) as f:
+                      body['sha']=json.load(f)['sha']
+              except Exception: pass
+              with urllib.request.urlopen(urllib.request.Request(
+                  f'https://api.github.com/repos/{R}/contents/debug/durations68.json',method='PUT',
+                  headers=H,data=json.dumps(body).encode()),timeout=60) as f: print('回写时长',f.status)
+          except Exception as e: print('时长记录失败',repr(e)[:200])
+          PY
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  asr:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: 恢复模型缓存
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fw-${{ env.MODEL }}-v1
+          restore-keys: fw-${{ env.MODEL }}-
+      - name: 装依赖
+        run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio68
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: pulled
+      - name: 分片转写
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARD_FILES: ${{ matrix.files }}
+          MODEL: ${{ env.MODEL }}
+          QUANT: ${{ env.QUANT }}
+          OUT: out/shard-${{ matrix.shard }}.json
+        run: |
+          set -o pipefail
+          python run_shard.py 2>&1 | tee asr-shard.log
+      - name: 保存模型缓存（失败也保存）
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/huggingface
+          key: fw-${{ env.MODEL }}-v1
+      - name: 作业摘要
+        if: always()
+        run: |
+          {
+            echo "## 分片 ${{ matrix.shard }}（${{ matrix.count }} 个文件）"
+            echo '```'
+            cat asr-shard.log 2>/dev/null | tail -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 回写分片结果
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request, urllib.error
+          T=os.environ['GH_TOKEN']; R=os.environ['GITHUB_REPOSITORY']
+          H={'Authorization':f'Bearer {T}','Accept':'application/vnd.github+json',
+             'Content-Type':'application/json','User-Agent':'yuanbao-asr-ci'}
+          p=f"out/shard-{os.environ['SHARD']}.json"
+          if not os.path.exists(p): print('无结果文件'); raise SystemExit(0)
+          name=f"results68/{os.environ['MODEL']}-{os.environ['GITHUB_RUN_ID']}-shard-{os.environ['SHARD']}.json"
+          body={'message':f'asr68 shard {os.environ["SHARD"]}','branch':'main',
+                'content':base64.b64encode(open(p,'rb').read()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(
+                  f'https://api.github.com/repos/{R}/contents/{name}',headers=H),timeout=30) as f:
+                  body['sha']=json.load(f)['sha']
+          except Exception: pass
+          try:
+              with urllib.request.urlopen(urllib.request.Request(
+                  f'https://api.github.com/repos/{R}/contents/{name}',method='PUT',
+                  headers=H,data=json.dumps(body).encode()),timeout=60) as f: print('回写',name,f.status)
+          except urllib.error.HTTPError as e: print('回写失败',e.code,e.read()[:200])
+          PY
+      - name: 上传分片结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asr68-${{ env.MODEL }}-shard-${{ matrix.shard }}
+          path: |
+            out/
+            asr-shard.log
+          if-no-files-found: ignore
