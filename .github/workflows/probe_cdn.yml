@@ -1,0 +1,117 @@
+name: Probe CDN
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BILI_COOKIE: ${{ secrets.COOKIE }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: 探测
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess, time, urllib.parse, urllib.request
+          import requests
+          COOKIE=os.environ.get('BILI_COOKIE','').strip()
+          API='https://api.bilibili.com'
+          UA=('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+              '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
+          TAB=[46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,
+               14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,
+               21,56,59,6,63,57,62,11,36,20,34,44,52]
+          H={'User-Agent':UA,'Referer':'https://www.bilibili.com/','Accept':'*/*'}
+          if COOKIE: H['Cookie']=COOKIE
+          s=requests.Session(); s.headers.update(H)
+          nav=s.get(API+'/x/web-interface/nav',timeout=20).json()
+          w=(nav.get('data') or {}).get('wbi_img') or {}
+          fn=lambda u:u.rsplit('/',1)[-1].split('.')[0]
+          raw=fn(w.get('img_url',''))+fn(w.get('sub_url',''))
+          mixin=''.join(raw[i] for i in TAB)[:32] if len(raw)==64 else ''
+          def signed(p):
+              q={k:''.join(c for c in str(v) if c not in "!'()*") for k,v in p.items()}
+              q['wts']=int(time.time()); st=urllib.parse.urlencode(sorted(q.items()))
+              q['w_rid']=hashlib.md5((st+mixin).encode()).hexdigest(); return q
+          p={'bvid':'BV1YDV66qENX','cid':38806816405,'qn':16,'fnval':16,'fnver':0,'fourk':1}
+          d=s.get(API+'/x/player/wbi/playurl',params=signed(p),timeout=25).json()
+          rep={'nav_code':nav.get('code'),'isLogin':(nav.get('data') or {}).get('isLogin'),
+               'playurl_code':d.get('code'),'message':d.get('message'),'mixin':mixin}
+          data=d.get('data') or {}
+          aus=((data.get('dash') or {}).get('audio') or [])
+          urls=[]
+          for a in aus:
+              for k in ('baseUrl','base_url','backupUrl','backup_url'):
+                  v=a.get(k)
+                  if isinstance(v,str): urls.append(v)
+                  elif isinstance(v,list): urls.extend(v)
+          rep['audio_count']=len(aus); rep['url_count']=len(urls)
+          rep['audio_meta']=[{k:a.get(k) for k in ('id','bandwidth','codecs','mimeType')} for a in aus[:3]]
+          variants={
+            'as_script':{'User-Agent':UA,'Referer':'https://www.bilibili.com/video/BV1YDV66qENX/',
+                         'Origin':'https://www.bilibili.com','Accept':'*/*',
+                         'Accept-Language':'zh-CN,zh;q=0.9','Range':'bytes=0-'},
+            'no_range':{'User-Agent':UA,'Referer':'https://www.bilibili.com/video/BV1YDV66qENX/',
+                        'Origin':'https://www.bilibili.com','Accept':'*/*'},
+            'range_1k':{'User-Agent':UA,'Referer':'https://www.bilibili.com/video/BV1YDV66qENX/',
+                        'Accept':'*/*','Range':'bytes=0-1023'},
+            'site_referer':{'User-Agent':UA,'Referer':'https://www.bilibili.com/','Accept':'*/*'},
+            'bare_ua':{'User-Agent':UA},
+            'with_cookie':{'User-Agent':UA,'Referer':'https://www.bilibili.com/','Cookie':COOKIE},
+          }
+          rep['probes']=[]
+          for u in urls[:2]+['__MIRROR__']:
+              if u=='__MIRROR__' and urls:
+                  q=urllib.parse.urlsplit(urls[0]); u=urllib.parse.urlunsplit((q.scheme,'upos-sz-mirrorali.bilivideo.com',q.path,q.query,q.fragment))
+              for name,h in variants.items():
+                  e={'host':urllib.parse.urlsplit(u).netloc,'variant':name}
+                  try:
+                      r=requests.get(u,headers=h,stream=True,timeout=(10,30),allow_redirects=True)
+                      e['status']=r.status_code
+                      e['headers']={k:v for k,v in r.headers.items() if k.lower() in
+                                    ('content-length','content-type','content-range','transfer-encoding','server','x-cache','via','location')}
+                      try:
+                          c=next(r.iter_content(4096),b''); e['first_bytes']=len(c); e['head_hex']=c[:16].hex()
+                      except Exception as ex: e['read_err']=repr(ex)[:150]
+                      r.close()
+                  except Exception as ex: e['err']=repr(ex)[:200]
+                  rep['probes'].append(e)
+          # curl 对照
+          if urls:
+              for name,args in [('curl_range',['-r','0-1023']),('curl_plain',[])]:
+                  cmd=['curl','-sS','-m','30','-D','-','-o','/tmp/probe.bin']+args+[
+                       '-H','User-Agent: '+UA,'-H','Referer: https://www.bilibili.com/',urls[0]]
+                  try:
+                      out=subprocess.run(cmd,capture_output=True,text=True,timeout=45)
+                      sz=os.path.getsize('/tmp/probe.bin') if os.path.exists('/tmp/probe.bin') else -1
+                      rep['probes'].append({'variant':name,'curl_head':out.stdout[:600],
+                                           'curl_err':out.stderr[:200],'bytes':sz})
+                  except Exception as ex: rep['probes'].append({'variant':name,'err':repr(ex)[:200]})
+          txt=json.dumps(rep,ensure_ascii=False,indent=1)
+          print(txt[:6000],flush=True)
+          # 回写便于本地读取
+          R=os.environ['GITHUB_REPOSITORY']; T=os.environ['GH_TOKEN']
+          HH={'Authorization':f'Bearer {T}','Accept':'application/vnd.github+json',
+              'Content-Type':'application/json','User-Agent':'yuanbao-asr-ci'}
+          body={'message':'probe cdn','branch':'main','content':base64.b64encode(txt.encode()).decode()}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(
+                  f'https://api.github.com/repos/{R}/contents/debug/probe.json',headers=HH),timeout=30) as f:
+                  body['sha']=json.load(f)['sha']
+          except Exception: pass
+          try:
+              with urllib.request.urlopen(urllib.request.Request(
+                  f'https://api.github.com/repos/{R}/contents/debug/probe.json',method='PUT',
+                  headers=HH,data=json.dumps(body).encode()),timeout=60) as f: print('回写',f.status)
+          except Exception as e: print('回写失败',repr(e)[:200])
+          PY
