@@ -192,9 +192,11 @@ jobs:
               h = {"User-Agent":UA,"Referer":"https://www.bilibili.com/video/%s/"%bvid,
                    "Origin":"https://www.bilibili.com","Accept":"*/*",
                    "Accept-Language":"zh-CN,zh;q=0.9","Range":"bytes=0-"}
-              with sess.get(url,headers=h,stream=True,timeout=(10,90)) as r:
-                  r.raise_for_status()
-                  return r
+              # 注意：不能用 with 包住后 return，__exit__ 会关闭响应，
+              # 调用方 iter_content 只能读到 0 字节（历史全批失败根因）
+              r = sess.get(url,headers=h,stream=True,timeout=(10,90))
+              r.raise_for_status()
+              return r
           def extract_audio(src,dst):
               subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(src),
                               "-vn","-c:a","aac","-b:a","128k",str(dst)],
@@ -214,9 +216,12 @@ jobs:
                           tmp = OUT/(".tmp_%s"%name)
                           try:
                               r = fetch(u,bvid,sess); n = 0
-                              with open(tmp,"wb") as f:
-                                  for chunk in r.iter_content(1<<16):
-                                      if chunk: f.write(chunk); n += len(chunk)
+                              try:
+                                  with open(tmp,"wb") as f:
+                                      for chunk in r.iter_content(1<<16):
+                                          if chunk: f.write(chunk); n += len(chunk)
+                              finally:
+                                  r.close()
                               if n < 10000: raise RuntimeError("音频过小 %d"%n)
                               if pure:
                                   tmp.replace(dst)
